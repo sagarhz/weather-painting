@@ -1,9 +1,6 @@
-// Neural Weather-to-Art — bold ribbons with dataset palettes,
-// weather → anchor mapping done directly in JS (no ONNX).
+const ASSETS = "/neuralweather/assets"; 
 
-const ASSETS = "/neuralweather/assets"; // adjust if folder name is different
-
-let ANCHORS = [];   // [{id, pca:[...], palette:[hex,...], flow:{...}}] from styles.json
+let ANCHORS = [];   
 
 const state = {
     lat: 40.7128,
@@ -167,7 +164,6 @@ function setCaption(lat, lon, wx, label) {
 }
 
 // ---------- WEATHER → ANCHOR (NO ONNX, DIRECT MAPPING) ----------
-// 🔥 Our custom temperature → palette rule
 function paletteForTemp(wx) {
     const T = wx.tempC;
 
@@ -222,7 +218,6 @@ function paletteForTemp(wx) {
     }
 
     // 5) 8 ≤ T ≤ 18 → in-between cool sea / teal
-    // (you didn't specify this range; I give it a calm greenish-blue)
     return [
         "#006064", // teal
         "#00796b",
@@ -267,7 +262,7 @@ function paramsFromPalette(pal, wx) {
     // clamp brightness into [0,1]
     baseB = clamp(baseB, 0.05, 1);
 
-    // ---- 2) BLUR & ALPHA (for glass-like cold) ----
+    // ---- 2) BLUR & ALPHA (glass-like cold) ----
     let blur, alpha;
     if (T < 0) {
         // very cold → strong blur, more transparent
@@ -366,8 +361,6 @@ new p5((p) => {
 
         await loadAnchors();
         wireControls();
-
-        // Try geolocation first
         try {
             await new Promise((res) => {
                 navigator.geolocation.getCurrentPosition(
@@ -453,3 +446,4 @@ new p5((p) => {
 
     };
 });
+
