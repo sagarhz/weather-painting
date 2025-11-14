@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Weather-to-Art (Live)</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- p5.js -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.2/lib/p5.min.js"></script>
+    <!-- ONNX runtime -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.1/dist/ort.min.js"></script>
+</head>
+
+<body>
+    <div id="topbar">
+        <h2><b>Neural Weather-to-Art</b> (Live)</h2>
+        <div id="loc">Loading location…</div>
+        <div id="wx"></div>
+
+        <div id="controls">
+            <button data-city="Tehran">Tehran</button>
+            <button data-city="New York">New York</button>
+            <button data-city="London">London</button>
+            <button data-city="Tokyo">Tokyo</button>
+            <button data-city="Reykjavik">Reykjavik</button>
+            <button data-city="Sydney">Sydney</button>
+            <input id="cityInput" type="text" placeholder="Search a city (e.g., Paris)" />
+            <button id="searchBtn">Search</button>
+            <span id="status"></span>
+        </div>
+    </div>
+
+    <div id="canvas-holder"></div>
+
+    <!-- Main painter script -->
+    <script src="bundle.js?v=3"></script>
+
+</body>
+
+</html>
